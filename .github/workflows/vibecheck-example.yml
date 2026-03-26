@@ -1,0 +1,25 @@
+name: VibeCheck Security Scan (Example)
+
+# Example workflow for integrating VibeCheck into your CI/CD
+# Copy this to your project's .github/workflows/
+
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  security-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install VibeCheck
+        run: npm install -g vibecheck-cli
+
+      - name: Run Security Scan
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: vibecheck scan ./src --fail-on high --format json

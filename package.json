@@ -1,0 +1,38 @@
+{
+  "name": "vibecheck-cli",
+  "version": "0.1.0",
+  "description": "Adversarial AI code review — Red Team your code with attack PoCs. CLI + MCP Server.",
+  "type": "module",
+  "main": "dist/cli.js",
+  "bin": {
+    "vibecheck": "dist/cli.js",
+    "vibecheck-mcp": "dist/mcp-server.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "start": "node dist/cli.js",
+    "mcp": "node dist/mcp-server.js",
+    "lint": "tsc --noEmit"
+  },
+  "keywords": [
+    "security",
+    "code-review",
+    "adversarial",
+    "red-team",
+    "vibe-coding",
+    "sast",
+    "mcp",
+    "claude"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.80.0",
+    "@modelcontextprotocol/sdk": "^1.28.0",
+    "@types/node": "^25.5.0",
+    "chalk": "^5.6.2",
+    "commander": "^14.0.3",
+    "typescript": "^6.0.2"
+  }
+}
